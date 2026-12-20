@@ -11,11 +11,19 @@
     "report": "playwright show-report",
     "codegen": "playwright codegen https://www.saucedemo.com"
   },
-  "keywords": ["playwright", "typescript", "qa", "automation", "page-object-model", "ci-cd"],
+  "keywords": [
+    "playwright",
+    "typescript",
+    "qa",
+    "automation",
+    "page-object-model",
+    "ci-cd"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6"
   }

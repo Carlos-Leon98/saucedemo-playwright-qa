@@ -2,14 +2,20 @@
 
 [![CI](https://github.com/Carlos-Leon98/saucedemo-playwright-qa/actions/workflows/playwright.yml/badge.svg)](https://github.com/Carlos-Leon98/saucedemo-playwright-qa/actions/workflows/playwright.yml)
 
-End-to-end and API test automation suite built with **Playwright + TypeScript**, targeting the public demo app [saucedemo.com](https://www.saucedemo.com). Built to demonstrate production-grade QA automation practices: Page Object Model, fixtures, data-driven tests, and CI on every push via GitHub Actions.
+End-to-end and API test automation suite built with **Playwright + TypeScript**, targeting the public demo app [saucedemo.com](https://www.saucedemo.com). Built to demonstrate production-grade QA automation practices: Page Object Model, fixtures, data-driven tests, accessibility checks, and CI on every push via GitHub Actions.
+
+**[📊 View the latest live HTML test report →](https://carlos-leon98.github.io/saucedemo-playwright-qa/)**
+
+![Playwright HTML report showing 30 passed tests](assets/report-screenshot.png)
 
 ## Stack
 
 - **Playwright** (TypeScript) — UI and API test runner
 - **Page Object Model (POM)** — one class per page, zero selector logic in test files
 - **Custom fixtures** — page objects injected via `test.extend`
-- **GitHub Actions** — runs the full suite (Chromium, Firefox, API) on every push/PR
+- **@axe-core/playwright** — automated accessibility checks (serious/critical violations)
+- **GitHub Actions** — runs the full suite (Chromium, Firefox, API) on every push/PR, and publishes the HTML report to GitHub Pages on every push to `main`
+
 
 ## Project structure
 
@@ -40,7 +46,7 @@ npm run report        # open the last HTML report
 
 ## CI
 
-Every push and pull request to `main` triggers `.github/workflows/playwright.yml`, which installs dependencies and browsers, runs the full suite, and uploads the HTML report as a build artifact. The badge above reflects the latest run on `main`.
+Every push and pull request to `main` triggers `.github/workflows/playwright.yml`, which installs dependencies and browsers, runs the full suite, and uploads the HTML report as a build artifact. On every push to `main`, a second job also publishes that report live to **[GitHub Pages](https://carlos-leon98.github.io/saucedemo-playwright-qa/)**. The badge above reflects the latest run on `main`.
 
 ## Test coverage
 
@@ -49,5 +55,7 @@ Every push and pull request to `main` triggers `.github/workflows/playwright.yml
 **Inventory** — sort by price (asc/desc), sort by name (A–Z), add single/multiple items to cart with badge count assertions.
 
 **Checkout** — full purchase flow end-to-end, required-field validation on checkout info.
+
+**Accessibility** — automated axe-core scan of the login and inventory pages, asserting zero serious/critical violations.
 
 **API (Products)** — list products, fetch by id, invalid id handling, categories endpoint schema checks.
